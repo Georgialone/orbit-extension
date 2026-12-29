@@ -49,7 +49,7 @@ function draw(){
     text.textContent=poll.definition.title;bonus.textContent=poll.definition.standard+" ББ"
     b.append(text,bonus)
     if(poll===current)b.insertAdjacentHTML("beforeend",'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 12 5 5 11-11"/></svg>')
-    b.onclick=()=>{current=poll;setting("poll",poll.id);confirmation=false;error.hidden=true;draw()}
+    b.onclick=()=>{current=poll;setting("poll",poll.id);confirmation=false;error.hidden=true;lookup()}
     el("choices").append(b)
   }
   actions.forEach((b,i)=>{b.setAttribute("aria-pressed",String(i===mode));b.onclick=()=>{mode=i;setting("mode",i);draw()}})
@@ -66,9 +66,17 @@ function lookup(){
   hint.textContent="Проверяем историю опросов…"
   timer=setTimeout(async()=>{
     try{
-      const {completed}=await api({action:"last",login:v})
+      const {completed,limit}=await api({action:"last",login:v,poll:current.id})
       if(seq!==serial)return
       hint.textContent=completed?"Последний опрос · "+new Date(completed.completed).toLocaleDateString("ru-RU",{timeZone:"Europe/Minsk",day:"numeric",month:"short",year:"numeric"}):"Пройденных опросов нет"
+      if(limit){
+        error.hidden=false;error.textContent=limit.message
+        const again=document.createElement("button")
+        again.type="button";again.textContent="Проверить снова";again.onclick=lookup
+        error.append(again)
+        timer=setTimeout(lookup,Math.min(limit.retryMs+500,2147483647))
+        return
+      }
       checked=v;draw()
     }catch(e){if(seq===serial){hint.textContent="История недоступна";fail(e,true)}}
   },220)
