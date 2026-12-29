@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Orbit — Создать ссылку (test)",
+  "version": "0.4.1.1",
+  "description": "Ссылки на опросы Orbit-test из контекстного меню.",
+  "icons": {
+    "128": "icon.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "clipboardWrite",
+    "notifications",
+    "storage",
+    "nativeMessaging",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Orbit — Создать ссылку"
+  },
+  "key": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAnYrdTjiwE7FVXJQHDqDpq/E3UyEzoiIhkWWqFIPE+PzgpXI9hgqCVULdjGgeKdm7K3qpgviYNYCQxwX3l2Ow89iq4dlaHvNlhNfbGeZK2NT1okJFexTEBQtBtsQhI1jhO/zVoPCa3nYqD8FPEBP3rRCq6+TGd65QvCaN7TDOxueQip5yb8UIsV4F4Y4zYX6f/t8I1O1WYzileVwRFkrsS2lO3uS76LYuGcgbSJY7fKZ3SuJlmdtk3b9UM0BkP3sQeQZ1ZkxBoQNkyk8gBCnKAfDCSl0hR1RIl/12R2kthy/dItHuVahRRENX50+r50yF+BKDY9K/tFBBavv6aBZ/pzbZY2d440uXZSXEJeoLWGAsdl3X7FQKMnqHK0C56ubBPEKcAQyyLELNss6WiD4JZF32c+xt/Oncqk/IuKUuDFOYMVojuDgt/X+Zp1KLwzOlZoHm9YHu1fcqfoMH2+n3OXgH7ExWIBpmjL+idnOGHMJHPE3HLBoNApatGQK3rl+NAgMBAAE="
+}
