@@ -16,7 +16,7 @@ b{margin-right:auto;font-size:21px;font-weight:600;letter-spacing:-.7px}
 header button{justify-content:center;width:30px;height:30px}
 header button:hover{background:#fff2}
 header,label,small,aside,.cap{font-size:13px}
-#heading{font-weight:500;margin-right:4px}
+#heading{font-weight:500;width:auto;padding:0 6px;font-size:12px}
 #update{width:auto;padding:0 10px;background:white;color:#114bc4;font-weight:600}
 label{margin-top:16px;justify-content:space-between;color:#edf4ff}
 #source{font-size:12px}
@@ -53,4 +53,4 @@ strong{white-space:nowrap;font-weight:600}
 kbd{margin-left:auto;font:12px "Segoe UI";border:1px solid;border-radius:6px;padding:2px 7px;opacity:.8}
 #err,#updateInfo{line-height:1.45}
 #err button,#updateInfo button{padding:6px 0;color:var(--blue);font-weight:600}
-@media(max-width:370px){kbd,#heading{display:none}.seg{flex-direction:column;align-items:stretch}.seg button{min-height:38px}}
+@media(max-width:370px){kbd{display:none}header{gap:2px}#heading{font-size:11px;max-width:96px}.seg{flex-direction:column;align-items:stretch}.seg button{min-height:38px}}

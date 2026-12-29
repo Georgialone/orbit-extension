@@ -134,6 +134,21 @@ start().catch(e=>{el("historyText").textContent="Создание недосту
 
 const update=el("update"),info=el("updateInfo")
 let installing=false
+const checkButton=el("heading")
+checkButton.onclick=async()=>{
+  if(installing)return
+  checkButton.disabled=true
+  info.hidden=false
+  info.textContent="Проверяем обновления…"
+  try{
+    const result=await chrome.runtime.sendMessage({action:"check"})
+    if(!result?.ok)throw Error()
+    await showUpdate()
+    info.textContent=result.upgrade?"Доступна версия "+result.upgrade:"Установлена последняя версия · "+chrome.runtime.getManifest().version
+  }catch{
+    info.textContent="Не удалось проверить обновления. Проверьте подключение и регистрацию Orbit Updater."
+  }finally{checkButton.disabled=false}
+}
 async function showUpdate(){
   const {upgrade}=await chrome.storage.local.get("upgrade")
   if(installing)return
