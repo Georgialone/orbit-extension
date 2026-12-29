@@ -2,7 +2,7 @@ const host="by.orbit.test.updater"
 const version=chrome.runtime.getManifest().version
 const interval=5
 function newer(value){
-  if(typeof value!=="string" || !/^\d{1,5}(?:\.\d{1,5}){3}$/.test(value))return false
+  if(typeof value!=="string" || !/^\d{1,5}(?:\.\d{1,5}){2,3}$/.test(value))return false
   const next=value.split(".").map(Number),current=version.split(".").map(Number)
   const diff=next.findIndex((v,i)=>v!==(current[i]??0))
   return diff>=0 && next[diff]>(current[diff]??0)
